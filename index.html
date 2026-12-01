@@ -203,7 +203,7 @@ footer.ft{padding-block:28px 90px;font-size:.8rem;color:var(--muted)}
 .ctabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:16px;padding:4px;background:rgba(255,255,255,.1);border-radius:12px}
 .ctabs button{border:0;background:transparent;border-radius:9px;padding:10px 6px;font:inherit;font-size:.86rem;font-weight:700;color:var(--on-dark-muted);line-height:1.2}
 .ctabs button.on{background:#fff;color:var(--teal-900)}
-#cbars .bars{margin-top:10px}.bars.mid .r i{height:58%}.bars .lb small{display:block;font-size:.7rem;opacity:.8}
+#cbars .bars{margin-top:10px}#cbars .bars{--g:11%}#cbars .bars.mid{--g:22%}.bars .lb small{display:block;font-size:.7rem;opacity:.8}
 .cbn{margin:10px 0 0!important;font-size:.9rem!important;line-height:1.45;color:var(--on-dark-muted)}
 .lv{display:grid;gap:10px;margin-top:18px}
 .lv-r{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:end;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
@@ -760,9 +760,9 @@ body.kbopen{padding-bottom:50vh}
 .bars .col{display:flex;align-items:flex-end;justify-content:center}
 .bars i{display:block;width:52px;border-radius:4px 4px 0 0}
 .bars .r i{background:#c8574c;height:100%;animation:rise 1.1s ease-out both}
-.bars .g i{background:#4fae7c;height:14%;animation:shrink 1.5s cubic-bezier(.6,0,.2,1) 1s both}
+.bars .g i{background:#4fae7c;height:var(--g,14%);animation:shrink 1.5s cubic-bezier(.6,0,.2,1) 1s both}
 @keyframes rise{from{height:0}}
-@keyframes shrink{from{height:100%}to{height:14%}}
+@keyframes shrink{from{height:100%}to{height:var(--g,14%)}}
 @media (prefers-reduced-motion:reduce){.bars i{animation:none!important}}
 .flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:18px;counter-reset:f}
 .flow4 div{position:relative;counter-increment:f;background:rgba(255,255,255,.06);border-radius:10px;padding:12px;font-size:.85rem;color:var(--on-dark-muted)}
