@@ -191,6 +191,12 @@ footer.ft{padding-block:28px 90px;font-size:.8rem;color:var(--muted)}
 .cbox{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px;margin-top:14px}
 .cbox h3{font-family:var(--f-body);font-size:1rem;font-weight:800}
 .otp{letter-spacing:.5em;font-size:1.5rem!important;font-weight:800;text-align:center}
+.ziplink{justify-self:start;padding:0;margin-top:-6px;font-size:.88rem;text-align:left}
+.waitline{margin-bottom:28px}
+.bars .g i{position:relative;overflow:hidden}
+.bars .g i::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);background-size:300% 100%;background-position:120% 0;animation:gbar 3.6s ease-in-out 2.6s infinite}
+@keyframes gbar{0%{background-position:120% 0}35%,100%{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){.bars .g i::after{animation:none;display:none}}
 .ctabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:16px;padding:4px;background:rgba(255,255,255,.1);border-radius:12px}
 .ctabs button{border:0;background:transparent;border-radius:9px;padding:10px 6px;font:inherit;font-size:.86rem;font-weight:700;color:var(--on-dark-muted);line-height:1.2}
 .ctabs button.on{background:#fff;color:var(--teal-900)}
@@ -1366,7 +1372,7 @@ function renderQuiz(){
       <div class="why top"><b>Dlaczego pytamy</b>${q.why}</div>
       <div style="display:grid;gap:14px;margin-top:16px">
         <div class="seg" role="radiogroup" aria-label="Kraj">${[['pl','W Polsce'],['ab','Za granicą']].map(o=>`<button type="button" data-where="${o[0]}" class="${(A.abroad==='both'?'ab':'pl')===o[0]?'on':''}" role="radio" aria-checked="${(A.abroad==='both'?'ab':'pl')===o[0]}">${o[1]}</button>`).join('')}</div>
-        ${A.abroad!=='both'?`<label class="f">Miasto (lub najbliższe z sądem okręgowym)<select id="city"><option value="">Wybierz miasto</option>${CITIES.map(c=>`<option ${A.city===c[0]?'selected':''}>${esc(c[0])}</option>`).join('')}</select></label><label class="f">Nie wiesz, które miasto wybrać? Wpisz kod pocztowy<input type="text" id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="00-000" value="${esc(A.zip||'')}"><small class="hint">Miasto albo kod wystarczy, żebyśmy sprawdzili, ile czeka się na rozprawę w Twoim sądzie.</small></label>`:''}
+        ${A.abroad!=='both'?(window._zipOn?`<label class="f">Kod pocztowy miejsca, w którym mieszkaliście razem<input type="text" id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="00-000" value="${esc(A.zip||'')}"></label><button type="button" class="linkbtn ziplink" id="zip-t">← Wolę wybrać miasto z listy</button>`:`<label class="f">Miasto (lub najbliższe z sądem okręgowym)<select id="city"><option value="">Wybierz miasto</option>${CITIES.map(c=>`<option ${A.city===c[0]?'selected':''}>${esc(c[0])}</option>`).join('')}</select></label><button type="button" class="linkbtn ziplink" id="zip-t">Nie wiesz, które miasto wybrać? Wpisz kod pocztowy</button>`):''}
         ${A.city&&A.abroad!=='both'?`<div class="f">Czy któreś z Was nadal tam mieszka?<div class="seg" role="radiogroup">${[['yes','Tak'],['no','Nie']].map(o=>`<button type="button" data-still="${o[0]}" class="${(A.still||'yes')===o[0]?'on':''}" role="radio" aria-checked="${(A.still||'yes')===o[0]}">${o[1]}</button>`).join('')}</div></div>`:''}
         ${ct?`<p class="courtline">Właściwy sąd: <b>${esc(ct)}</b></p><p class="waitline pop"><i aria-hidden="true">i</i><span>${(A.still==='no'||A.abroad==='both')?'<b>Właściwy sąd ustalimy w trakcie rozmowy.</b> Wtedy sprawdzimy też, ile obecnie czeka się w nim na rozprawę.':'<b>Sprawdzimy czas oczekiwania w tym sądzie.</b> Przed rozmową ustalimy, ile obecnie czeka się na rozprawę, i powiemy Ci to w trakcie rozmowy.'}</span></p>`:''}
       </div>
@@ -1513,6 +1519,7 @@ function renderQuiz(){
   const otp=$('#otp'); if(otp){ otp.oninput=e=>{ A.otp=e.target.value.replace(/\D/g,'').slice(0,4); e.target.value=A.otp; save(); upd(); }; $('#resend').onclick=()=>{ $('#resend-msg').textContent=' Wysłaliśmy kod jeszcze raz.'; }; }
   $$('#qcard .qopt[data-ab]').forEach(b=>b.onclick=()=>{ A.abroad=b.dataset.ab; save(); renderQuiz(); });
   $$('#qcard [data-where]').forEach(b=>b.onclick=()=>{ if(b.dataset.where==='ab'){ A.abroad='both'; } else { A.abroad=A.city?'pl':null; } save(); renderQuiz(); });
+  const zt=$('#zip-t'); if(zt) zt.onclick=()=>{ window._zipOn=!window._zipOn; renderQuiz(); const z=$('#zip'); if(z) z.focus(); };
   const zp=$('#zip'); if(zp){ zp.oninput=()=>{ let v=zp.value.replace(/\D/g,'').slice(0,5); if(v.length>2) v=v.slice(0,2)+'-'+v.slice(2); zp.value=v; A.zip=v; const ok=/^\d{2}-\d{3}$/.test(v); if(ok){ if(!A.city){ A.abroad='pl'; } save(); renderQuiz(); const z=$('#zip'); if(z){ z.focus(); z.setSelectionRange(6,6); } } else { save(); upd(); } }; }
   const city=$('#city'); if(city){ city.onchange=e=>{ const v=e.target.value; A.city=v; A.abroad=A.abroad==='one'?'one':(v?'pl':null); if(v&&!A.still) A.still='yes'; save(); renderQuiz(); };
     $$('#qcard [data-still]').forEach(b=>b.onclick=()=>{ A.still=b.dataset.still; save(); renderQuiz(); });
