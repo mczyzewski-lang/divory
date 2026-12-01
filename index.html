@@ -1796,7 +1796,6 @@ function renderSoft(){
     ${done?'':'<p style="margin-top:8px;color:var(--muted)">Sześć krótkich pytań oddzieli to, czego chcesz, od tego, czego się boisz. Odpowiadaj tak, jak jest dziś. Nikt poza Tobą tego nie widzi.</p>'}
     ${tool()}
     ${done?offer:''}
-    <div class="card" style="margin-top:16px"><b>Gdy nie masz jeszcze pewności</b><p class="note" style="margin-top:4px">Nasi klienci o tym, jak podejmowali decyzję (0:36).</p><button type="button" class="tv" id="s-tv" style="width:100%;max-width:320px;margin-top:10px"><img src="${IMG_K}" alt=""><i>▶</i><em>0:36</em><span><b>„Ja nie namawiam nikogo do rozwodu. Ja namawiam do zdecydowania.”</b>Paweł</span></button></div>
     <p style="margin-top:18px;text-align:center"><button class="linkbtn" id="s-div" type="button">Jednak chcę zobaczyć Plan Rozwodu →</button></p>
   </div>`;
   $('#res').innerHTML=gz(view==='sms'?pSms:view==='list'?pList:pOffer);
@@ -1814,7 +1813,6 @@ function renderSoft(){
     const kre=$('#s-kre'); if(kre) kre.onclick=()=>{ A.kq={}; A.kqi=0; save(); rr('#s-kq'); };
     const g=$('#s-go'); if(g) g.onclick=()=>$('#s-offer').scrollIntoView({behavior:'smooth',block:'start'});
     const d2=$('#s-div2'); if(d2) d2.onclick=toPlan;
-    $('#s-tv').onclick=()=>playT(TA[6],0,'Gdy nie masz jeszcze pewności');
     $('#s-div').onclick=toPlan;
   }
 }
